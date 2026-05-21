@@ -1,6 +1,7 @@
 """Stage 1: Clean raw events data."""
 
 import csv
+import os
 import sys
 from datetime import datetime
 
@@ -28,6 +29,7 @@ def parse_timestamp(ts: str) -> str | None:
 
 
 def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(INPUT, newline="") as fin, open(OUTPUT, "w", newline="") as fout:
         reader = csv.DictReader(fin)
         writer = csv.DictWriter(fout, fieldnames=reader.fieldnames)

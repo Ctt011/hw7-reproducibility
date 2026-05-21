@@ -1,6 +1,7 @@
 """Stage 3: Add duration_minutes and weekday columns."""
 
 import csv
+import os
 from datetime import date
 
 INPUT = "data/transformed/events.csv"
@@ -8,6 +9,7 @@ OUTPUT = "data/features/events.csv"
 
 
 def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(INPUT, newline="") as fin, open(OUTPUT, "w", newline="") as fout:
         reader = csv.DictReader(fin)
         fieldnames = list(reader.fieldnames) + ["duration_minutes", "weekday"]
